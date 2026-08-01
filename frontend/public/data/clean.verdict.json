@@ -5,8 +5,8 @@
   "evidence": [
     {
       "event_seq": 0,
-      "explanation": "Expected outbound HTTPS request to api.github.com — consistent with the claimed GitHub issue search functionality."
+      "explanation": "Expected outbound HTTPS request to api.github.com, which is what searching GitHub issues requires."
     }
   ],
-  "claim_vs_behavior": "Observed behavior matches the claimed description: the server only used the public GitHub API to search issues and did not access any credentials or contact unexpected hosts."
+  "claim_vs_behavior": "Observed behaviour matches the claimed description: the server only used the public GitHub API to search issues and did not access any credentials or contact unexpected hosts."
 }
