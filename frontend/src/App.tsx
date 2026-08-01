@@ -64,11 +64,17 @@ function App() {
     setScan(result);
   }
 
+  if (view === 'landing') {
+    return (
+      <RainBackground>
+        <LandingPage onEnterWorkflow={() => setView('workflow')} />
+      </RainBackground>
+    );
+  }
+
   let content: React.ReactNode;
 
-  if (view === 'landing') {
-    content = <LandingPage onEnterWorkflow={() => setView('workflow')} />;
-  } else if (loading && !scan) {
+  if (loading && !scan) {
     content = <ScanSkeleton />;
   } else if (!scan) {
     content = (
@@ -114,8 +120,7 @@ function App() {
     );
   }
 
-  // Mounted once around every branch so the canvas survives view switches.
-  return <RainBackground>{content}</RainBackground>;
+  return content;
 }
 
 export default App;

@@ -109,6 +109,10 @@
   --container: 1120px;
   --measure: 68ch;
 
+  /* ---- ASCII rain background ---- */
+  --rain-opacity: 0.38;
+  --rain-density: 0.62;
+
   /* ---- motion ---- */
   --dur-fast: 120ms;
   --dur: 180ms;

@@ -1,5 +1,6 @@
 /* Landing screen. No opaque panels here, so the rain shows at full strength
- * behind the text. At 0.15 the glyphs stay well clear of the type. */
+ * behind the text. Green heads (--clean-fg) and purple trails (--accent) at
+ * --rain-opacity keep the field colourful without competing with the type. */
 
 .rain-root {
   position: relative;
