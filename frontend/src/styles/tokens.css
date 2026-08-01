@@ -1,0 +1,174 @@
+/* Glassbox design tokens. Dark only.
+ *
+ * BREAKPOINTS: 375 / 768 / 1024 / 1440. Only 768 and 1024 are used.
+ * (Custom properties are illegal in @media, so these are a convention, not tokens.)
+ *
+ * WEIGHT IS NOT A DESIGN VARIABLE. Armata ships 400 only; JetBrains Mono is
+ * pinned to 400 to keep one hierarchy grammar. Hierarchy comes from
+ * size > color tier > case > tracking > family. See base.css for enforcement.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- surfaces. --surface-raised is OPAQUE: it is what hides the rain. ---- */
+  --surface-base: #09090b;
+  --surface-raised: #101013;
+  --surface-overlay: #17171b;
+  --surface-hover: #1d1d22;
+  --surface-active: #26262d;
+
+  /* ---- borders: decorative hairlines, never the sole separator ---- */
+  --border-subtle: #1f1f24;
+  --border-default: #2a2a31;
+  --border-strong: #3c3c46;
+
+  /* ---- text: three tiers, all body-safe (>=5.7:1 on every surface) ---- */
+  --text-primary: #f2f3f5;
+  --text-secondary: #aab1be;
+  --text-tertiary: #8b93a1;
+  --text-inverse: #09090b;
+
+  /* ---- risk semantics. Green/amber/red mean risk and nothing else. ---- */
+  --clean-fg: #4ade80;
+  --clean-solid: #2fbf63;
+  --clean-dim: rgba(74, 222, 128, 0.12);
+  --clean-border: rgba(74, 222, 128, 0.34);
+
+  --warn-fg: #fbbf24;
+  --warn-solid: #d98f0a;
+  --warn-dim: rgba(251, 191, 36, 0.12);
+  --warn-border: rgba(251, 191, 36, 0.34);
+
+  /* #ff8080 over the conventional #f87171: 7.78 vs 6.83 on --surface-raised.
+   * Red is the weakest hue on dark and projectors crush the dark end. */
+  --danger-fg: #ff8080;
+  --danger-solid: #e04347;
+  --danger-dim: rgba(255, 128, 128, 0.12);
+  --danger-border: rgba(255, 128, 128, 0.36);
+
+  /* ---- risk aliases: default clean, remapped by [data-risk] below ---- */
+  --risk-fg: var(--clean-fg);
+  --risk-solid: var(--clean-solid);
+  --risk-dim: var(--clean-dim);
+  --risk-border: var(--clean-border);
+
+  /* ---- accent: focus rings and ::selection ONLY.
+   * Never fills a button, never colours text, which keeps risk unambiguous.
+   * White text on this fill measures 3.55 and fails AA. ---- */
+  --accent: #7c86f0;
+  --accent-dim: rgba(124, 134, 240, 0.16);
+
+  /* ---- spacing: strict 4/8 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ---- type scale: 9 steps, only 3 below 15px, each with a distinct job ---- */
+  --fs-display: clamp(56px, 7vw, 96px);
+  --fs-2xl: 40px;
+  --fs-xl: 28px;
+  --fs-lg: 21px;
+  --fs-md: 17px;
+  --fs-base: 15px;
+  --fs-sm: 13px;
+  --fs-xs: 12px;
+  --fs-label: 11px;
+
+  /* tracking ramp: one monotonic rule, tightening as size grows */
+  --tr-label: 0.1em;
+  --tr-xs: 0.01em;
+  --tr-base: 0;
+  --tr-md: -0.01em;
+  --tr-lg: -0.015em;
+  --tr-xl: -0.02em;
+  --tr-2xl: -0.025em;
+  --tr-display: -0.03em;
+
+  --lh-display: 0.95;
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.6;
+
+  --font-ui: 'Armata', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  /* ---- radius / layout ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --container: 1120px;
+  --measure: 68ch;
+
+  /* ---- motion ---- */
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 260ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --transition: var(--dur) var(--ease);
+
+  /* ---- z-index scale ---- */
+  --z-base: 0;
+  --z-content: 10;
+  --z-raised: 20;
+  --z-sticky: 40;
+  --z-overlay: 100;
+  --z-modal: 1000;
+
+  /* ---- icons ---- */
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-stroke: 1.5;
+
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --focus-ring: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--accent);
+}
+
+[data-risk='clean'] {
+  --risk-fg: var(--clean-fg);
+  --risk-solid: var(--clean-solid);
+  --risk-dim: var(--clean-dim);
+  --risk-border: var(--clean-border);
+}
+
+[data-risk='suspicious'] {
+  --risk-fg: var(--warn-fg);
+  --risk-solid: var(--warn-solid);
+  --risk-dim: var(--warn-dim);
+  --risk-border: var(--warn-border);
+}
+
+[data-risk='malicious'] {
+  --risk-fg: var(--danger-fg);
+  --risk-solid: var(--danger-solid);
+  --risk-dim: var(--danger-dim);
+  --risk-border: var(--danger-border);
+}
+
+/* A bait row is red even inside a merely-suspicious scan. */
+[data-bait='true'] {
+  --risk-fg: var(--danger-fg);
+  --risk-solid: var(--danger-solid);
+  --risk-dim: var(--danger-dim);
+  --risk-border: var(--danger-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

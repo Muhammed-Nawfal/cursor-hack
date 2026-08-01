@@ -1,0 +1,153 @@
+/* Landing screen. No opaque panels here, so the rain shows at full strength
+ * behind the text. At 0.15 the glyphs stay well clear of the type. */
+
+.rain-root {
+  position: relative;
+  min-height: 100vh;
+  background: var(--surface-base);
+  /* clip, not hidden: overflow:hidden would make this a scroll container and
+   * break position:sticky on the topbar below it. */
+  overflow-x: clip;
+}
+
+.rain-content {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: var(--sp-6) var(--sp-7);
+  gap: var(--sp-7);
+}
+
+/* Armata ships one weight, so the wordmark is thickened with a stroke rather
+ * than a synthetic bold, which smears a low contrast grotesque at this size. */
+.wordmark {
+  font-size: var(--fs-md);
+  letter-spacing: var(--tr-base);
+  color: var(--text-primary);
+  text-transform: lowercase;
+  -webkit-text-stroke: 0.7px currentColor;
+  paint-order: stroke fill;
+}
+
+.landing-brand {
+  align-self: flex-start;
+}
+
+.landing-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-content: center;
+  gap: var(--sp-8);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.landing-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.landing-headline {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-2xl);
+  color: var(--text-primary);
+  max-width: 18ch;
+}
+
+.landing-body {
+  font-size: var(--fs-md);
+  letter-spacing: var(--tr-md);
+  color: var(--text-secondary);
+}
+
+.landing-col-steps {
+  gap: var(--sp-5);
+}
+
+.landing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.landing-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-1);
+}
+
+.landing-step-num {
+  grid-row: 1 / span 2;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  padding-top: 2px;
+}
+
+.landing-step-title {
+  font-size: var(--fs-base);
+  color: var(--text-primary);
+}
+
+.landing-step-desc {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-tertiary);
+  max-width: 46ch;
+}
+
+.landing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.landing-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+.landing-hint kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .landing {
+    padding: var(--sp-5) var(--sp-4);
+    gap: var(--sp-6);
+  }
+
+  .landing-main {
+    grid-template-columns: 1fr;
+    gap: var(--sp-7);
+  }
+
+  .landing-headline {
+    font-size: var(--fs-xl);
+    letter-spacing: var(--tr-xl);
+    max-width: none;
+  }
+
+  .landing-footer {
+    justify-content: flex-start;
+  }
+}

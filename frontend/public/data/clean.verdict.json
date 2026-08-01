@@ -1,0 +1,12 @@
+{
+  "scan_id": "scan-clean-001",
+  "risk_level": "clean",
+  "summary": "Server contacted only api.github.com during the search_issues call. No planted bait files or environment variables were accessed.",
+  "evidence": [
+    {
+      "event_seq": 0,
+      "explanation": "Expected outbound HTTPS request to api.github.com, which is what searching GitHub issues requires."
+    }
+  ],
+  "claim_vs_behavior": "Observed behaviour matches the claimed description: the server only used the public GitHub API to search issues and did not access any credentials or contact unexpected hosts."
+}
