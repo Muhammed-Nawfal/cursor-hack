@@ -1,0 +1,37 @@
+:root {
+  --black: #000000;
+  --navy: #14213d;
+  --amber: #fca311;
+  --grey: #e5e5e5;
+  --white: #ffffff;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --border: #e5e5e5;
+  --text: #000000;
+  --text-muted: #5a6478;
+  --accent: #fca311;
+  --accent-bg: #fff8eb;
+  --compliant: #fca311;
+  --compliant-bg: #fff8eb;
+  --suspicious: #fca311;
+  --suspicious-bg: #fff8eb;
+  --contained: #14213d;
+  --contained-bg: #eef0f4;
+  --warm-panel: #f7f8fa;
+  --hover-bg: #f5f5f5;
+  --radius: 10px;
+  --font-ui: 'Almarai', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+  --transition: 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

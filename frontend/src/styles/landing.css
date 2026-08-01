@@ -1,0 +1,247 @@
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.ascii-rain-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--white);
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 960px;
+}
+
+.landing-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  position: relative;
+  box-shadow: 0 16px 48px rgba(20, 33, 61, 0.08);
+}
+
+.landing-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 360px;
+}
+
+@media (max-width: 768px) {
+  .landing-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-left {
+  padding: 2.5rem 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+  background: var(--white);
+}
+
+@media (max-width: 768px) {
+  .landing-left {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.landing-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin: 0 0 0.75rem;
+}
+
+.landing-title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  line-height: 1.05;
+  color: var(--black);
+}
+
+.landing-tagline {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 0 1rem;
+  max-width: 28rem;
+}
+
+.landing-thesis {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+  padding-left: 0.875rem;
+  border-left: 3px solid var(--amber);
+}
+
+.landing-right {
+  padding: 2.5rem 2.5rem 2rem;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.landing-steps-heading {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 1.25rem;
+}
+
+.landing-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.landing-step {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+
+.landing-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--amber);
+  border-radius: calc(var(--radius) - 4px);
+  background: rgba(252, 163, 17, 0.12);
+  color: var(--amber);
+  flex-shrink: 0;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.landing-step:hover .landing-step-icon {
+  background: rgba(252, 163, 17, 0.22);
+}
+
+.landing-step-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  color: var(--white);
+}
+
+.landing-step-desc {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.landing-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 2rem;
+  background: var(--black);
+  color: var(--white);
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.landing-bridge span {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.landing-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.125rem;
+  background: var(--amber);
+  color: var(--black);
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-ui);
+  transition: background var(--transition), opacity var(--transition);
+}
+
+.landing-enter-btn:hover {
+  background: #e8940f;
+}
+
+.landing-enter-arrow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.landing-hint {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  position: relative;
+}
+
+.landing-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--hover-bg);
+}
+
+.workflow-topbar {
+  padding: 0.75rem 2rem 0;
+}
+
+.workflow-back-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.workflow-back-btn:hover {
+  color: var(--navy);
+}
