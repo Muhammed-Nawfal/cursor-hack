@@ -6,10 +6,9 @@ interface RainBackgroundProps {
 }
 
 /**
- * ASCII rain as a layout wrapper. The engine paints into this container and the
- * app renders as its children. Workflow panels sit on the opaque
- * --surface-raised, so the rain only shows through in the gutters between them.
- * The landing page has no panels, so it gets the full effect.
+ * ASCII rain layout wrapper for the landing page only. The engine paints into
+ * this container; landing content renders as its children. Unmounting destroys
+ * the canvas and stops the animation loop.
  */
 export function RainBackground({ children }: RainBackgroundProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,10 +23,22 @@ export function RainBackground({ children }: RainBackgroundProps) {
       handle?.destroy();
       handle = undefined;
       if (query.matches || !ref.current) return;
+
+      const root = getComputedStyle(document.documentElement);
+      const accentColor =
+        root.getPropertyValue('--clean-fg').trim() || '#4ade80';
+      const trailColor = root.getPropertyValue('--accent').trim() || '#7c86f0';
+      const opacity = parseFloat(root.getPropertyValue('--rain-opacity')) || 0.38;
+      const density = parseFloat(root.getPropertyValue('--rain-density')) || 0.62;
+
       handle = asciiBackground(ref.current, {
         type: 'rain',
-        opacity: 0.15,
-        colorScheme: 'auto',
+        opacity,
+        density,
+        fontSize: 14,
+        accentColor,
+        color: trailColor,
+        colorScheme: 'dark',
       });
     };
 
