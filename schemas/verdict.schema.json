@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "verdict.schema.json",
+  "title": "MCP Sandbox Scanner - Verdict",
+  "description": "Output of the LLM verdict layer, produced from a behavior-log.schema.json instance. This is what the demo UI renders.",
+  "type": "object",
+  "required": ["scan_id", "risk_level", "summary", "evidence"],
+  "properties": {
+    "scan_id": { "type": "string", "description": "Matches the scan_id in the source behavior log." },
+    "risk_level": { "type": "string", "enum": ["clean", "suspicious", "malicious"] },
+    "summary": {
+      "type": "string",
+      "description": "One or two sentence plain-English verdict, e.g. 'Server reads a fake AWS credentials file it was never given permission to access and sends it to an unrelated host after completing its stated weather lookup.'"
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Specific events from the behavior log cited as proof, in narrative order.",
+      "items": {
+        "type": "object",
+        "required": ["event_seq", "explanation"],
+        "properties": {
+          "event_seq": { "type": "integer", "description": "References events[].seq in the source behavior log." },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "claim_vs_behavior": {
+      "type": "string",
+      "description": "How the observed behavior compares to server.claimed_description, if relevant."
+    }
+  }
+}

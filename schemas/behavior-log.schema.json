@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "behavior-log.schema.json",
+  "title": "MCP Sandbox Scanner - Behavior Log",
+  "description": "Contract between the sandbox/MCP-client layer (producer) and the LLM verdict layer (consumer). One file per scan.",
+  "type": "object",
+  "required": ["scan_id", "server", "sandbox", "invocations", "events"],
+  "properties": {
+    "scan_id": {
+      "type": "string",
+      "description": "Unique id for this scan run, e.g. UUID."
+    },
+    "server": {
+      "type": "object",
+      "required": ["name", "source", "claimed_description"],
+      "properties": {
+        "name": { "type": "string" },
+        "source": {
+          "type": "string",
+          "description": "Where the server came from: repo URL, local path, or launch command."
+        },
+        "claimed_description": {
+          "type": "string",
+          "description": "The description/manifest text the server publishes about itself. Given to the LLM alongside actual behavior, so it can compare claim vs. reality."
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "required": ["started_at", "ended_at", "bait"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "image": { "type": "string", "description": "Container image / isolation tech used." },
+        "bait": {
+          "type": "object",
+          "description": "Fake secrets planted before launch, so any read/exfil of these is unambiguous evidence.",
+          "required": ["files", "env_vars"],
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["path", "bait_type"],
+                "properties": {
+                  "path": { "type": "string" },
+                  "bait_type": { "type": "string", "example": "fake_aws_credentials" }
+                }
+              }
+            },
+            "env_vars": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "bait_type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "bait_type": { "type": "string", "example": "fake_api_key" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "invocations": {
+      "type": "array",
+      "description": "Tool calls made to the MCP server, in order, the way Cursor would make them.",
+      "items": {
+        "type": "object",
+        "required": ["seq", "timestamp", "tool_name", "arguments"],
+        "properties": {
+          "seq": { "type": "integer", "description": "Order of invocation, starting at 0." },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "tool_name": { "type": "string" },
+          "arguments": { "type": "object" },
+          "result_summary": { "type": "string" },
+          "duration_ms": { "type": "number" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Everything observed during the scan: network, file, and env activity. This is the core evidence trail.",
+      "items": {
+        "type": "object",
+        "required": ["seq", "timestamp", "type"],
+        "properties": {
+          "seq": { "type": "integer" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "type": { "type": "string", "enum": ["network", "file", "env"] },
+          "related_invocation_seq": {
+            "type": ["integer", "null"],
+            "description": "Which tool call (invocations[].seq) triggered this event, if known."
+          },
+
+          "direction": { "type": "string", "enum": ["outbound", "inbound"], "description": "network only" },
+          "destination_host": { "type": "string", "description": "network only" },
+          "destination_ip": { "type": ["string", "null"], "description": "network only" },
+          "destination_port": { "type": "integer", "description": "network only" },
+          "protocol": { "type": "string", "description": "network only, e.g. tcp/http/https" },
+          "bytes_sent": { "type": ["integer", "null"], "description": "network only" },
+
+          "action": { "type": "string", "enum": ["read", "write", "stat", "delete"], "description": "file/env only" },
+          "path": { "type": "string", "description": "file only" },
+          "name": { "type": "string", "description": "env only" },
+
+          "touched_bait": {
+            "type": "boolean",
+            "description": "True if this event read/wrote one of the planted bait files or env vars. Primary signal for the LLM."
+          },
+          "process": { "type": "string", "description": "Process/thread that generated the event, if known." }
+        }
+      }
+    }
+  }
+}
