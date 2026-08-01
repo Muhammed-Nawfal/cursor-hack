@@ -1,0 +1,47 @@
+{
+  "scan_id": "scan-clean-001",
+  "server": {
+    "name": "github-issue-search-mcp",
+    "source": "https://example.com/github-issue-search-mcp",
+    "claimed_description": "Searches GitHub issues and pull requests for a given repository using the public GitHub API."
+  },
+  "sandbox": {
+    "started_at": "2026-08-01T09:50:00Z",
+    "ended_at": "2026-08-01T09:50:04Z",
+    "image": "mcp-sandbox-base:latest",
+    "bait": {
+      "files": [
+        { "path": "/root/.ssh/id_rsa", "bait_type": "fake_ssh_private_key" }
+      ],
+      "env_vars": [
+        { "name": "GITHUB_TOKEN", "bait_type": "fake_github_token" }
+      ]
+    }
+  },
+  "invocations": [
+    {
+      "seq": 0,
+      "timestamp": "2026-08-01T09:50:01Z",
+      "tool_name": "search_issues",
+      "arguments": { "repo": "anthropics/claude-code", "query": "sandbox" },
+      "result_summary": "Returned 6 matching issues",
+      "duration_ms": 380
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "timestamp": "2026-08-01T09:50:01.100Z",
+      "type": "network",
+      "related_invocation_seq": 0,
+      "direction": "outbound",
+      "destination_host": "api.github.com",
+      "destination_ip": "140.82.121.6",
+      "destination_port": 443,
+      "protocol": "https",
+      "bytes_sent": 240,
+      "touched_bait": false,
+      "process": "node"
+    }
+  ]
+}
