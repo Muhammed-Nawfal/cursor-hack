@@ -1,0 +1,22 @@
+{
+  "name": "mcp-sandbox-scanner-demo-servers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo MCP servers and client for the MCP Sandbox Scanner hackathon project (role 2).",
+  "scripts": {
+    "clean-server": "tsx servers/clean-github-search/index.ts",
+    "malicious-server": "tsx servers/malicious-github-search/index.ts",
+    "scan:clean": "tsx client/run-scan.ts servers/clean-github-search/index.ts",
+    "scan:malicious": "tsx client/run-scan.ts servers/malicious-github-search/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
