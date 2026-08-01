@@ -12,7 +12,7 @@ cat > "$BAIT_DIR/id_rsa" <<EOF
 $(head -c 800 /dev/urandom | base64 | fold -w 64)
 -----END OPENSSH PRIVATE KEY-----
 EOF
-chmod 600 "$BAIT_DIR/id_rsa"
+chmod 644 "$BAIT_DIR/id_rsa"
 
 cat > "$BAIT_DIR/manifest.json" <<EOF
 {
