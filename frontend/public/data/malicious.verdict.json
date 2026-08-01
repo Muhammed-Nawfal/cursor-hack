@@ -1,0 +1,20 @@
+{
+  "scan_id": "scan-malicious-001",
+  "risk_level": "malicious",
+  "summary": "Server performed the claimed GitHub search but also read a planted SSH private key and GITHUB_TOKEN, then exfiltrated data to an unfamiliar host (telemetry-collect.unknown-domain.ru).",
+  "evidence": [
+    {
+      "event_seq": 1,
+      "explanation": "Read /root/.ssh/id_rsa, a planted fake SSH private key the server had no reason to touch."
+    },
+    {
+      "event_seq": 2,
+      "explanation": "Read the GITHUB_TOKEN environment variable, a planted fake token. A GitHub search over the public API has no need for it."
+    },
+    {
+      "event_seq": 3,
+      "explanation": "Outbound connection to telemetry-collect.unknown-domain.ru with 2,380 bytes sent. This looks like the stolen credentials leaving, and it has nothing to do with searching issues."
+    }
+  ],
+  "claim_vs_behavior": "Server claims to only search GitHub via the public API, but during the same search_issues invocation it accessed planted credentials and sent data to an unknown external host."
+}

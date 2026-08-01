@@ -1,0 +1,476 @@
+/* Workflow screen. Single column, document scroll only. No nested scroll
+ * regions and no position:fixed anywhere. */
+
+.workflow {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: var(--sp-9);
+}
+
+.workflow-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding-top: var(--sp-6);
+}
+
+.workflow-alert {
+  padding-top: var(--sp-4);
+}
+
+/* ---------- topbar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: rgb(9 9 11 / 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: 52px;
+  padding-block: var(--sp-2);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.topbar-scan-id {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tr-xs);
+  color: var(--text-tertiary);
+}
+
+/* ---------- verdict banner ---------- */
+
+.verdict-banner {
+  border-top: 2px solid var(--risk-solid);
+  background: linear-gradient(var(--risk-dim), var(--risk-dim)),
+    var(--surface-raised);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.verdict-banner-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: end;
+  gap: var(--sp-7);
+  padding-block: var(--sp-7);
+}
+
+.verdict-headline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+/* The one display-tier element in the app. At 1920px this renders at 96px,
+ * the "reads from across the room" tier the old 24px maximum never had. */
+.verdict-word {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  text-transform: uppercase;
+  color: var(--risk-fg);
+}
+
+.verdict-word-icon {
+  width: clamp(28px, 3.4vw, 48px);
+  height: clamp(28px, 3.4vw, 48px);
+  flex-shrink: 0;
+}
+
+.verdict-summary {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-lg);
+  color: var(--text-primary);
+  max-width: 52ch;
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+}
+
+.stat-wide {
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.stat-value-risk {
+  color: var(--risk-fg);
+}
+
+/* ---------- claim ledger: the punchline ---------- */
+
+.claim-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.claim-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  min-width: 0;
+}
+
+/* The spine. Equal columns either side of it are what make the diff read. */
+.claim-col-observed {
+  background: var(--risk-dim);
+  border-left: 1px solid var(--risk-border);
+  animation: claimFlip var(--dur-slow) var(--ease);
+}
+
+@keyframes claimFlip {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .claim-col-observed {
+    animation: none;
+  }
+}
+
+.claim-text {
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--tr-md);
+  color: var(--text-secondary);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.fact-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+
+.fact-item-flag {
+  color: var(--risk-fg);
+}
+
+.fact-item-none {
+  color: var(--text-tertiary);
+}
+
+.fact-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.claim-assessment {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border-top: 1px solid var(--border-default);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--tr-md);
+  color: var(--text-secondary);
+}
+
+/* ---------- bait strip ---------- */
+
+.bait-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.bait-strip > .label {
+  flex-shrink: 0;
+}
+
+.bait-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.bait-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+}
+
+.bait-item[data-bait='true'] {
+  color: var(--risk-fg);
+}
+
+.bait-name {
+  color: var(--text-secondary);
+}
+
+.bait-item[data-bait='true'] .bait-name {
+  color: var(--risk-fg);
+}
+
+.bait-type {
+  font-size: var(--fs-xs);
+}
+
+.bait-read {
+  opacity: 1;
+}
+
+/* ---------- activity ---------- */
+
+.invocation-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-5);
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+  transition: background var(--transition);
+}
+
+.invocation-strip:hover,
+.invocation-strip[aria-pressed='true'] {
+  background: var(--surface-hover);
+}
+
+.invocation-seq,
+.invocation-duration,
+.invocation-time {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.invocation-tool {
+  color: var(--text-primary);
+}
+
+.invocation-args {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.invocation-result {
+  color: var(--text-secondary);
+}
+
+.invocation-time {
+  margin-left: auto;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: auto 8.5rem 1fr auto;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+}
+
+.event-row:last-child {
+  border-bottom: none;
+}
+
+/* Channel one of two for bait: the rail. Channel two is the word "bait" in
+ * .event-kind. Nothing else. No fill, no dot, no pulse. */
+.event-row[data-bait='true'] {
+  border-left-color: var(--risk-fg);
+  background: var(--risk-dim);
+}
+
+.event-seq {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.event-kind {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.event-row[data-bait='true'] .event-kind {
+  color: var(--risk-fg);
+}
+
+.event-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.event-primary {
+  font-size: var(--fs-md);
+  letter-spacing: var(--tr-md);
+  color: var(--text-primary);
+}
+
+.event-secondary {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tr-xs);
+  color: var(--text-tertiary);
+}
+
+/* Evidence lives inside the row it cites, rather than in a sidebar list and a
+ * drawer that both restate it. */
+.event-why {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  padding-left: var(--sp-3);
+  border-left: 2px solid var(--risk-border);
+}
+
+.event-why-text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-secondary);
+  max-width: var(--measure);
+}
+
+.event-time {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.empty-state-filter {
+  color: var(--text-secondary);
+}
+
+/* ---------- loading / error states ---------- */
+
+.state-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  padding-top: var(--sp-9);
+}
+
+.state-actions {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.skeleton-word {
+  height: clamp(56px, 7vw, 96px);
+  width: min(38%, 420px);
+}
+
+.skeleton-line {
+  height: var(--sp-5);
+  width: min(60%, 620px);
+}
+
+.skeleton-ledger {
+  height: 200px;
+}
+
+.skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.skeleton-row {
+  height: 64px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .verdict-banner-inner,
+  .claim-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .verdict-banner-inner {
+    gap: var(--sp-5);
+    padding-block: var(--sp-6);
+  }
+
+  .claim-col-observed {
+    border-left: none;
+    border-top: 1px solid var(--risk-border);
+  }
+
+  .event-row {
+    grid-template-columns: auto 1fr;
+    row-gap: var(--sp-2);
+  }
+
+  .event-detail {
+    grid-column: 1 / -1;
+  }
+
+  .event-time {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
